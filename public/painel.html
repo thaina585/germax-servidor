@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Painel | GERMAX</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Manrope:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/png" href="img/favicon.png">
+</head>
+<body class="pn">
+
+<!-- ===== LOGIN ===== -->
+<main id="telaLogin" hidden>
+  <form class="caixa" id="formLogin">
+    <h1>Painel GERMAX</h1>
+    <label>Usuário<input id="usuario" autocomplete="username" required></label>
+    <label>Senha<input id="senha" type="password" autocomplete="current-password" required></label>
+    <button class="btn gold" type="submit">Entrar</button>
+    <p class="erro" id="erroLogin" role="alert"></p>
+  </form>
+</main>
+
+<!-- ===== PAINEL ===== -->
+<div id="telaPainel" hidden>
+  <header class="pn-topo">
+    <h1>Pedidos de cotação</h1>
+    <div>
+      <a class="btn" href="/api/leads.csv">Exportar CSV</a>
+      <button class="btn" id="sair" type="button">Sair</button>
+    </div>
+  </header>
+  <main class="pn-corpo">
+    <div class="resumo" id="resumo"></div>
+    <div class="filtros">
+      <input id="busca" type="search" placeholder="Buscar nome, telefone, produto…" aria-label="Buscar">
+      <select id="filtroStatus" aria-label="Filtrar por status"><option value="">Todos os status</option></select>
+    </div>
+    <div class="tabela">
+      <table>
+        <thead><tr><th>Data</th><th>Nome</th><th>Contato</th><th>Interesse</th><th>Mensagem</th><th>Status</th><th>Ações</th></tr></thead>
+        <tbody id="linhas"></tbody>
+      </table>
+    </div>
+  </main>
+</div>
+
+<script src="login.js"></script>
+<script src="painel.js"></script>
+</body>
+</html>

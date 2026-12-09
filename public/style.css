@@ -1,0 +1,802 @@
+/* GERMAX - Estilos do site
+   Cores: --gold = azul principal | --gold2 = azul claro | --ink = preto
+   (o nome --gold é herdado da versão dourada; pode ser renomeado) */
+
+:root {
+  --ink:#111;
+  --gold:#2F6FBF;
+  --gold2:#EAF3FF;
+  --ivory:#F6F2EA;
+  --mute:#6E6E6E;
+  --bg:#F3F7FC;
+  --fg:#111;
+  --card:#fff;
+  --line:#d9e3f0;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+/* ===== 1. BASE E RESET ===== */
+html {
+  scroll-padding-top:80px;
+  scroll-behavior:smooth;
+}
+* {
+  box-sizing:border-box;
+}
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--fg);
+  font:400 17px/1.65 Manrope,Arial,sans-serif;
+}
+h1,h2,h3 {
+  font-family:"Cormorant Garamond",Georgia,serif;
+  font-weight:600;
+  line-height:1.1;
+  margin:0;
+}
+h2 {
+  font-size:clamp(32px,5vw,50px);
+}
+a {
+  color:inherit;
+}
+:focus-visible {
+  outline:3px solid var(--gold);
+  outline-offset:3px;
+}
+.wrap {
+  max-width:1120px;
+  margin:auto;
+  padding:0 22px;
+}
+section {
+  padding:84px 0;
+}
+/* ===== 2. BOTÕES ===== */
+.btn {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:48px;
+  padding:0 26px;
+  border-radius:999px;
+  font-weight:600;
+  text-decoration:none;
+  border:1.5px solid var(--gold);
+  cursor:pointer;
+  font:600 16px Manrope,Arial,sans-serif;
+  transition:transform .2s;
+}
+.btn:hover {
+  transform:translateY(-2px);
+}
+.gold {
+  background:var(--gold);
+  color:#fff;
+}
+.ghost {
+  background:transparent;
+  color:inherit;
+}
+header {
+  position:sticky;
+  top:0;
+  z-index:20;
+  background:#2B6CB0ee;
+  backdrop-filter:blur(10px);
+  color:#F6F2EA;
+  padding-top:env(safe-area-inset-top,0px);
+}
+header .wrap {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  height:68px;
+}
+.logo {
+  font:600 28px "Cormorant Garamond",Georgia,serif;
+  letter-spacing:.18em;
+  text-decoration:none;
+  color:var(--gold2);
+}
+.logo small {
+  display:block;
+  font:400 9px Manrope,Arial;
+  letter-spacing:.3em;
+  color:#e6effa;
+  margin-top:-4px;
+}
+nav {
+  display:flex;
+  gap:26px;
+  align-items:center;
+}
+nav a {
+  text-decoration:none;
+  font-size:15px;
+  padding:10px 0;
+}
+nav .btn {
+  min-height:44px;
+  padding:0 20px;
+  color:#fff;
+}
+@media(max-width:760px) {
+  nav a:not(.btn) {
+    display:none;
+  }
+}
+/* ===== 4. HERO (INÍCIO) ===== */
+.hero {
+  background:radial-gradient(1000px 500px at 80% 10%,#ffffff33,transparent 60%),#3A78C2;
+  color:#F6F2EA;
+  padding:96px 0 110px;
+  position:relative;
+  overflow:hidden;
+}
+.hero .wrap {
+  display:grid;
+  grid-template-columns:1.15fr .85fr;
+  gap:48px;
+  align-items:center;
+}
+@media(max-width:860px) {
+  .hero .wrap {
+    grid-template-columns:1fr;
+  }
+}
+.hero h1 {
+  font-size:clamp(44px,7vw,84px);
+}
+.hero p {
+  max-width:52ch;
+  color:#eef4fc;
+}
+.pick {
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin:26px 0;
+}
+.pick button {
+  min-height:44px;
+  padding:0 18px;
+  border-radius:999px;
+  border:1px solid #ffffff44;
+  background:transparent;
+  color:#F6F2EA;
+  font:600 15px Manrope,Arial;
+  cursor:pointer;
+}
+.pick button[aria-pressed=true] {
+  background:#fff;
+  color:#1F4E8C;
+  border-color:#fff;
+}
+.acts {
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+}
+.hero .ghost {
+  border-color:#ffffff66;
+  color:#F6F2EA;
+}
+.shield {
+  width:100%;
+  max-width:380px;
+  margin:auto;
+  filter:drop-shadow(0 20px 50px #2F6FBF44);
+}
+#ico {
+  transition:opacity .25s;
+}
+.stats {
+  display:flex;
+  gap:34px;
+  margin-top:40px;
+  flex-wrap:wrap;
+}
+.stats b {
+  font:600 40px "Cormorant Garamond",Georgia,serif;
+  color:var(--gold2);
+  display:block;
+  line-height:1;
+}
+.stats span {
+  font-size:14px;
+  color:#e6effa;
+}
+/* ===== 6. SEGUROS (LOJA) ===== */
+.head {
+  max-width:640px;
+  margin-bottom:40px;
+}
+.head p {
+  color:var(--mute);
+}
+.grid {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:16px;
+}
+@media(max-width:960px) {
+  .grid {
+    grid-template-columns:repeat(2,1fr);
+  }
+}
+@media(max-width:560px) {
+  .grid {
+    grid-template-columns:1fr;
+  }
+}
+.card {
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:26px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  text-align:left;
+  font:inherit;
+  color:inherit;
+  cursor:pointer;
+  transition:border-color .2s,transform .2s;
+}
+.card:hover,.card[aria-expanded=true] {
+  border-color:var(--gold);
+  transform:translateY(-3px);
+}
+.card svg {
+  width:38px;
+  height:38px;
+  stroke:var(--gold);
+  fill:none;
+  stroke-width:1.6;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+.card h3 {
+  font-size:26px;
+}
+.card p {
+  margin:0;
+  font-size:15px;
+  color:var(--mute);
+}
+.card u {
+  font-size:14px;
+  color:var(--gold);
+  font-weight:600;
+  margin-top:auto;
+}
+#detail {
+  margin-top:18px;
+  background:#3A78C2;
+  color:#F6F2EA;
+  border-radius:20px;
+  padding:34px;
+  display:none;
+  grid-template-columns:1fr 1fr;
+  gap:28px;
+}
+#detail.on {
+  display:grid;
+}
+@media(max-width:700px) {
+  #detail.on {
+    grid-template-columns:1fr;
+  }
+}
+#detail ul {
+  padding-left:18px;
+  color:#eef4fc;
+  margin:12px 0 0;
+}
+#detail h3 {
+  font-size:34px;
+  color:var(--gold2);
+}
+/* ===== 8. POR QUE A GERMAX ===== */
+.why {
+  background:#3A78C2;
+  color:#F6F2EA;
+}
+.why .head p {
+  color:#e6effa;
+}
+.three {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:28px;
+}
+@media(max-width:800px) {
+  .three {
+    grid-template-columns:1fr;
+  }
+}
+.three div {
+  border-top:2px solid #EAF3FF;
+  padding-top:18px;
+}
+.three h3 {
+  font-size:28px;
+  color:var(--gold2);
+  margin-bottom:8px;
+}
+.three p {
+  margin:0;
+  color:#eef4fc;
+}
+/* ===== 9. COMO FUNCIONA ===== */
+.steps {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+  counter-reset:s;
+}
+@media(max-width:800px) {
+  .steps {
+    grid-template-columns:1fr;
+  }
+}
+.steps div {
+  counter-increment:s;
+  position:relative;
+  padding:28px 24px 24px;
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:18px;
+}
+.steps div:before {
+  content:counter(s);
+  font:600 54px "Cormorant Garamond",Georgia,serif;
+  color:var(--gold);
+}
+.steps h3 {
+  font-size:26px;
+  margin:2px 0 6px;
+}
+.steps p {
+  margin:0;
+  color:var(--mute);
+}
+/* ===== 10. COTAÇÃO (FORMULÁRIO) ===== */
+.quote {
+  background:linear-gradient(135deg,#5A98DD,#3A78C2);
+  color:#fff;
+}
+.quote .wrap {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:44px;
+}
+@media(max-width:860px) {
+  .quote .wrap {
+    grid-template-columns:1fr;
+  }
+}
+form {
+  background:#fff;
+  color:#1a1a1a;
+  border-radius:22px;
+  padding:28px;
+  display:grid;
+  gap:14px;
+}
+label {
+  font-size:14px;
+  display:grid;
+  gap:5px;
+}
+input,select,textarea {
+  width:100%;
+  min-height:46px;
+  border-radius:12px;
+  border:1px solid #b8c4d6;
+  background:#f3f6fb;
+  color:#111;
+  padding:10px 14px;
+  font:16px Manrope,Arial,sans-serif;
+}
+.chk {
+  display:flex;
+  gap:10px;
+  align-items:flex-start;
+  font-size:13px;
+  color:#444;
+}
+.chk input {
+  width:22px;
+  min-height:22px;
+  margin-top:2px;
+}
+.fine {
+  font-size:13px;
+  margin:0;
+  opacity:.85;
+}
+#msg {
+  font-size:14px;
+  color:var(--gold);
+  min-height:20px;
+}
+/* ===== 11. PERGUNTAS FREQUENTES ===== */
+details {
+  border-bottom:1px solid var(--line);
+  padding:18px 0;
+}
+summary {
+  cursor:pointer;
+  font:600 22px "Cormorant Garamond",Georgia,serif;
+  list-style:none;
+  display:flex;
+  justify-content:space-between;
+  min-height:44px;
+  align-items:center;
+}
+summary::after {
+  content:"+";
+  color:var(--gold);
+  font-size:28px;
+}
+details[open] summary::after {
+  content:"–";
+}
+details p {
+  color:var(--mute);
+  margin:8px 0 0;
+  max-width:70ch;
+}
+/* ===== 12. CONTATO E MAPA ===== */
+.contact {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:34px;
+}
+@media(max-width:800px) {
+  .contact {
+    grid-template-columns:1fr;
+  }
+}
+.contact dl {
+  margin:0;
+  display:grid;
+  gap:14px;
+}
+.contact dt {
+  font-weight:600;
+  color:var(--gold);
+}
+.contact dd {
+  margin:0;
+}
+/* ===== 13. RODAPÉ ===== */
+footer {
+  background:#2B6CB0;
+  color:#e6effa;
+  padding:40px 0 90px;
+  font-size:14px;
+}
+footer a {
+  color:var(--gold2);
+}
+/* ===== 14. WHATSAPP FLUTUANTE ===== */
+.wa {
+  position:fixed;
+  right:max(18px,env(safe-area-inset-right,0px));
+  bottom:max(18px,env(safe-area-inset-bottom,0px));
+  width:58px;
+  height:58px;
+  border-radius:50%;
+  background:#25D366;
+  display:grid;
+  place-items:center;
+  box-shadow:0 8px 24px #0006;
+  z-index:30;
+}
+.wa svg {
+  width:30px;
+  height:30px;
+  fill:#fff;
+}
+header .gold,.hero .gold,#detail .gold {
+  background:#fff;
+  color:#1F4E8C;
+  border-color:#fff;
+}
+.map iframe {
+  width:100%;
+  height:320px;
+  border:0;
+  border-radius:18px;
+  background:#dbe6f4;
+  display:block;
+}
+.mapbtns {
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-top:14px;
+}
+/* ===== 3. TOPO E MENU ===== */
+.topbar {
+  background:#1F4E8C;
+  color:#fff;
+  text-align:center;
+  font-size:14px;
+  padding:8px 14px;
+}
+.hero {
+  border-radius:0 0 56px 56px;
+}
+.hero::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  background-image:radial-gradient(#ffffff26 1.5px,transparent 1.6px);
+  background-size:26px 26px;
+}
+.hero .wrap {
+  position:relative;
+  z-index:1;
+}
+/* ===== 5. FAIXA ANIMADA ===== */
+.marq {
+  background:#fff;
+  border-bottom:1px solid var(--line);
+  overflow:hidden;
+  white-space:nowrap;
+  margin-top:-56px;
+  padding-top:56px;
+}
+.marq div {
+  display:inline-block;
+  padding:16px 0;
+  animation:mv 36s linear infinite;
+}
+.marq span {
+  margin:0 26px;
+  color:var(--gold);
+  font-weight:600;
+  font-size:15px;
+}
+.marq span:before {
+  content:"✦ ";
+  font-size:12px;
+}
+@keyframes mv {
+  to {
+    transform:translateX(-50%);
+  }
+}
+#seguros {
+  background-image:radial-gradient(#2F6FBF22 1.5px,transparent 1.6px);
+  background-size:24px 24px;
+}
+.tools {
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-bottom:24px;
+  align-items:center;
+}
+.tools input {
+  max-width:260px;
+  background:#fff;
+  border-radius:999px;
+}
+.chip {
+  min-height:44px;
+  padding:0 18px;
+  border-radius:999px;
+  border:1px solid var(--line);
+  background:#fff;
+  color:#111;
+  font:600 15px Manrope,Arial;
+  cursor:pointer;
+}
+.chip[aria-pressed=true] {
+  background:var(--gold);
+  color:#fff;
+  border-color:var(--gold);
+}
+.card {
+  cursor:default;
+  position:relative;
+}
+.badge {
+  position:absolute;
+  top:14px;
+  right:14px;
+  background:#2F6FBF;
+  color:#fff;
+  font-size:12px;
+  font-weight:600;
+  padding:3px 10px;
+  border-radius:999px;
+}
+.row {
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-top:auto;
+  padding-top:10px;
+}
+.lnk {
+  background:none;
+  border:0;
+  color:var(--gold);
+  font:600 14px Manrope,Arial;
+  cursor:pointer;
+  min-height:44px;
+  padding:0 6px;
+  text-decoration:underline;
+}
+.add {
+  min-height:44px;
+  border-radius:999px;
+  border:1.5px solid var(--gold);
+  background:#fff;
+  color:var(--gold);
+  font:600 14px Manrope,Arial;
+  cursor:pointer;
+  padding:0 14px;
+}
+.add[aria-pressed=true] {
+  background:var(--gold);
+  color:#fff;
+}
+.empty {
+  grid-column:1/-1;
+  color:var(--mute);
+}
+/* ===== 7. COMBOS ===== */
+.combos {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+}
+@media(max-width:800px) {
+  .combos {
+    grid-template-columns:1fr;
+  }
+}
+.combo {
+  background:linear-gradient(160deg,#fff,#E3EEFB);
+  border:1px solid var(--line);
+  border-radius:22px;
+  padding:28px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+.combo h3 {
+  font-size:30px;
+}
+.combo p {
+  margin:0;
+  color:var(--mute);
+}
+.mini {
+  display:flex;
+  gap:10px;
+}
+.mini svg {
+  width:44px;
+  height:44px;
+  padding:8px;
+  border-radius:14px;
+  background:#fff;
+  border:1px solid var(--line);
+  stroke:var(--gold);
+  fill:none;
+  stroke-width:3;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+/* ===== 15. CARRINHO "MINHA COTAÇÃO" ===== */
+.cartbtn {
+  position:fixed;
+  left:max(18px,env(safe-area-inset-left,0px));
+  bottom:max(18px,env(safe-area-inset-bottom,0px));
+  z-index:30;
+  box-shadow:0 8px 24px #0004;
+}
+.cart {
+  position:fixed;
+  top:0;
+  right:0;
+  height:100%;
+  width:min(380px,100%);
+  background:#fff;
+  color:#111;
+  z-index:40;
+  transform:translateX(105%);
+  transition:transform .3s;
+  padding:24px;
+  box-shadow:-10px 0 40px #0004;
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+  visibility:hidden;
+}
+.cart.on {
+  transform:none;
+  visibility:visible;
+}
+.cart h3 {
+  font-size:30px;
+}
+.cart ul {
+  list-style:none;
+  padding:0;
+  margin:0;
+  overflow:auto;
+  flex:1;
+}
+.cart li {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid var(--line);
+  padding:8px 0;
+}
+.cart li button {
+  background:none;
+  border:0;
+  color:#b33;
+  cursor:pointer;
+  min-height:44px;
+  font:600 14px Manrope,Arial;
+}
+.vz {
+  margin:0;
+  color:var(--mute);
+  font-size:14px;
+}
+@media(prefers-reduced-motion:reduce) {
+  .marq div {
+    animation:none;
+  }
+  * {
+    transition:none!important;
+    scroll-behavior:auto!important;
+  }
+}
+
+/* ===== LOGO ===== */
+.logo { display: flex; align-items: center; gap: 12px; }
+.logo img { width: 56px; height: 56px; border-radius: 50%; display: block; background: #fff; }
+.logo .lt { font: 600 24px "Cormorant Garamond", Georgia, serif; letter-spacing: .16em; color: #fff; line-height: 1; }
+.logo .lt small { display: block; font: 400 9px Manrope, Arial; letter-spacing: .28em; color: #e6effa; margin-top: 4px; }
+@media (max-width: 420px) { .logo .lt { display: none; } }
+.flogo { width: 84px; height: 84px; border-radius: 50%; background: #fff; display: block; margin-bottom: 14px; }
+
+
+/* ===== PAINEL ADMINISTRATIVO (painel.html) ===== */
+.pn { background: var(--bg); min-height: 100vh; }
+.pn .caixa { max-width: 420px; margin: 12vh auto; background: #fff; border: 1px solid var(--line); border-radius: 22px; padding: 32px; display: grid; gap: 14px; }
+.pn .caixa h1 { font-size: 36px; }
+.pn .caixa label { display: grid; gap: 5px; font-size: 14px; }
+.pn .erro { color: #b3261e; font-size: 14px; min-height: 20px; margin: 0; }
+.pn-topo { background: #2B6CB0; color: #fff; padding: 14px 22px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.pn-topo h1 { font-size: 28px; }
+.pn-topo .btn { background: #fff; color: #1F4E8C; border-color: #fff; min-height: 44px; }
+.pn-corpo { max-width: 1180px; margin: 0 auto; padding: 24px 22px 60px; }
+.resumo { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 20px; }
+.resumo div { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 16px; }
+.resumo b { display: block; font: 600 34px "Cormorant Garamond", Georgia, serif; color: var(--gold); line-height: 1; }
+.filtros { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
+.filtros input, .filtros select { max-width: 260px; background: #fff; }
+.tabela { overflow-x: auto; background: #fff; border: 1px solid var(--line); border-radius: 16px; }
+.tabela table { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 860px; }
+.tabela th, .tabela td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.tabela th { background: #EAF1FA; font-weight: 600; }
+.tabela select { min-height: 40px; background: #fff; }
+.tabela .acao { background: none; border: 0; color: var(--gold); font: 600 14px Manrope, Arial; cursor: pointer; min-height: 44px; padding: 0 6px; text-decoration: underline; }
+.tabela .acao.del { color: #b3261e; }
+.vazio { padding: 28px; color: var(--mute); text-align: center; }

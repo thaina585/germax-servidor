@@ -1,0 +1,26 @@
+# Publicação no Render (https://render.com): "New > Blueprint" e aponte para este repositório.
+services:
+  - type: web
+    name: germax-site
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /saude
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: SEGREDO
+        generateValue: true
+      - key: ADMIN_USUARIO
+        value: admin
+      - key: ADMIN_SENHA
+        sync: false # você digita a senha no painel do Render
+      - key: DATABASE_URL
+        fromDatabase:
+          name: germax-banco
+          property: connectionString
+
+databases:
+  - name: germax-banco
+    plan: free

@@ -1,0 +1,16 @@
+{
+  "name": "germax-site",
+  "version": "1.0.0",
+  "description": "Site institucional da GERMAX com formulário de cotação e painel administrativo",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node --watch index.js"
+  },
+  "engines": { "node": ">=18" },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "pg": "^8.11.5"
+  }
+}
